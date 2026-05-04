@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaw Harps | Early Origins</title>
+    <meta name="description" content="History of Jaw Harps in early American music">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fixed "Now Playing" toast — appears top-left during shuffle playback -->
+    <div id="np-toast" class="np-toast" style="display:none;">
+        <span class="np-label">&#9835; Now Playing&hellip;</span>
+        <span class="np-title" id="np-title"></span>
+        <span class="np-meta" id="np-meta"></span>
+        <button class="np-stop" onclick="toggleShuffle()" title="Stop">&#9646;&#9646;</button>
+    </div>
+
+    <header>
+        <h1>Banjos, Harps and the Blues</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Banjos</a></li>
+                <li><a href="jaw-harps.html" class="active">Jaw Harps</a></li>
+                <li><a href="blues.html">Blues &amp; Oral Histories</a></li>
+                <li><a href="map.html">Stylistic Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page wrapper holds sidebar + main content side by side -->
+    <div class="page-wrapper">
+
+        <!-- Sticky left sidebar with category selectors -->
+        <aside class="song-sidebar" id="song-sidebar">
+            <div class="sidebar-label">Click me for&hellip;</div>
+            <button class="sidebar-btn" id="btn-jawharp" onclick="showSongs('jawharp')">
+                <span class="sidebar-icon">&#9835;</span>
+                Jaw Harp<br>Examples
+            </button>
+            <button class="sidebar-btn" id="btn-harmonica" onclick="showSongs('harmonica')">
+                <span class="sidebar-icon">&#9835;</span>
+                Harmonica<br>in the Blues
+            </button>
+            <button class="sidebar-btn" id="btn-mouthbow" onclick="showSongs('mouthbow')">
+                <span class="sidebar-icon">&#9835;</span>
+                Mouth Bow<br>Music
+            </button>
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-btn sidebar-btn--shuffle" id="btn-shuffle" onclick="toggleShuffle()">
+                <span class="sidebar-icon">&#x1F500;</span>
+                Something<br>Random
+            </button>
+
+            <!-- Dedicated audio element for the shuffle jukebox -->
+            <audio id="shuffle-player"></audio>
+
+            <!-- Song list panel that appears below the buttons -->
+            <div class="song-panel" id="song-panel" style="display:none;">
+                <div class="song-panel-title" id="song-panel-title"></div>
+                <ul class="song-list" id="song-list"></ul>
+                <audio id="jaw-player" controls style="width:100%; margin-top:0.75rem; display:none;"></audio>
+                <div class="now-playing" id="now-playing" style="display:none;"></div>
+            </div>
+        </aside>
+
+        <main>
+            <!-- Intro section -->
+            <section class="skeleton-header">
+                <h2>Jaw Harps</h2>
+                <p class="placeholder-text">Jaw Harps are one of the oldest instruments that are still used today.
+                    Dating back to at least 4000 years ago, jaw harps are simple to produce, quite small, and have a
+                    fairly minimal learning curve for the beginner. Manufactured primarily in Great Britain at the time
+                    of enslavement in the United States, jaw harps were common to freed and enslaved individuals alike.
+                    While the oral histories of jaw harps are not the extent of the banjo, we have quite extensive
+                    archeological evidence that the instrument was used extensively throughout the period of the
+                    antebellum south. This evidence comes from a number of sources, but the best examples of the usage
+                    of the jaw harp in enslaved communities are from Mount Vernon and Monticello, where extensive
+                    archaeological research has uncovered jaw harps present in areas where enslaved people would have
+                    been living. Use of the instrument was likely tied to the factors above, and was almost certainly
+                    used in larger ensembles, where skilled players were able to use multiple jaw harps at the same
+                    time. While much of the findings of jaw harps placed them in positions of play by enslaver's
+                    children,
+                    there are also clear found examples of the instrument being found in areas exclusive to enslaved
+                    individuals. In the case of Mount Vernon, there were other instruments such as the violin and the
+                    flutes also found in the areas where enslaved people were living, which does seem to suggest the
+                    idea
+                    that the jaw harp was not only used as a toy but as a real instrument in ensemble playing. While the
+                    jaw harp eventually would fall into dissuse as a common instrument, it is still important to
+                    consider when
+                    we examine the cultures and lives of the individuals who lived during the time of slavery in the
+                    United States.
+                </p>
+            </section>
+
+            <!-- First content section: Jaw Harp image + main text -->
+            <section class="skeleton-content">
+                <figure class="banjo-figure">
+                    <img src="Jaw Harp.png" alt="Jaw Harp artifact" class="banjo-image">
+                    <figcaption class="banjo-caption">Jaw harp from Mount Vernon</figcaption>
+                </figure>
+                <div class="placeholder-text">
+                    In discussing the jaw harp&rsquo;s influence on modern era blues music, as well as the niche it
+                    filled in the past, it serves to find comparisons in music through history. Throughout history,
+                    instruments of small size and smaller cost have long been used, both as toys as well as real
+                    instruments. In kind, I wish to compare the usage of the harmonica, (or blues harp) in traditional
+                    blues music to what may have been the usage of the jaw harp. Both instruments are small, portable,
+                    imported instruments that were cheap to purchase and manufacture. Both were referred to as harps
+                    and are played with the mouth. Both have a low learning curve for a beginner but can display
+                    astonishing mastery when someone has practiced with the instrument long enough. While I do not mean
+                    to insinuate that the harmonica is the logical endpoint of the jaw harp, it does serve to aid us
+                    in understanding what these individuals may have been thinking or doing during their time in
+                    captivity. Indeed, music and musical phrases are often kept for upwards of hundreds (even
+                    thousands in the case of Australian Aborigines) of years, and it would be to be expected that old
+                    tunes may have been carried from enslavement into the modern era. So when we dig up these
+                    artifacts, and display them, and wonder what music they may have made in the plantation setting,
+                    I do find it fitting to look to music from the early modern period, as well as the original usage
+                    of jaw harps in other regions.
+                </div>
+            </section>
+
+            <!-- Second content section: Addendum text + YouTube embed -->
+            <section class="skeleton-content">
+                <div class="placeholder-text">
+                    <strong>Addendum:</strong> When doing research on the jaw harp, I stumbled upon an instrument
+                    known by many names, but is colloquially referred to as the mouth bow in English. While I could
+                    find no direct lines tying the instrument to music in the Americas, some of the rhythms of the
+                    players I found online sounded quite similar to some Latin music. Either way, I decided to include
+                    some selections of current day players of the traditional instrument, which dates back certainly
+                    as far as written records go, and perhaps up to the period of the last ice age. I did this partly
+                    due to the possibility of connection to the jaw harp and harmonica, but mostly to show off the
+                    instrument since I think it&rsquo;s really cool.
+                </div>
+                <div class="video-embed-wrapper">
+                    <iframe src="https://www.youtube-nocookie.com/embed/oAeHXeMz1kA?start=234"
+                        title="Jaw Harp — Monticello enslaved community music" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                    <p class="banjo-caption">Jaw Harp — music from Monticello&rsquo;s enslaved community</p>
+                </div>
+            </section>
+        </main>
+    </div><!-- end .page-wrapper -->
+
+    <footer>
+        <p>Sources:<br>
+            https://www.monticello.org/stories/music-and-monticellos-enslaved-community
+            <br>https://livesandlegaciesblog.org/2022/09/14/music-from-the-past-jaw-harps-and-their-players/
+            <br>https://www.mountvernon.org/george-washington/slavery/native-songs/jaw-harps
+            <br>https://www.floridamuseum.ufl.edu/histarch/research/haiti/puerto-real/domestic-life/
+            <br>https://www.jstor.org/stable/40461485
+        </p>
+    </footer>
+
+    <script>
+        // ── Song catalogue ──────────────────────────────────────────────
+        const songs = {
+            jawharp: [
+                {
+                    title: "Jaw Harp Music",
+                    artist: "Bebbcorp Harpery",
+                    year: "",
+                    file: "Jaw Harp Music/Jaw Harp Example/Jaw Harp Music - Bebbcorp Harpery.mp3"
+                }
+            ],
+            harmonica: [
+                {
+                    title: "Hoodoo Man",
+                    artist: "Junior Wells",
+                    year: "1965",
+                    file: "Jaw Harp Music/Harmonica in the Blues/Junior Wells - Hoodoo Man.mp3"
+                },
+                {
+                    title: "You're So Fine",
+                    artist: "Little Walter",
+                    year: "1953",
+                    file: "Jaw Harp Music/Harmonica in the Blues/Little Walter - You're So Fine.mp3"
+                }
+            ],
+            mouthbow: [
+                {
+                    title: "M'Gongo Playing",
+                    artist: "N'dongo, courtesy of Bakabeyond",
+                    year: "2020",
+                    file: "Jaw Harp Music/Mouth Bow Music/M'Gongo Playing - N'dongo, courtesy of Bakabeyond.mp3"
+                },
+                {
+                    title: "Mouthbow and Song",
+                    artist: "Mbilou, Courtesy of Kakatsitsi Drummers",
+                    year: "2021",
+                    file: "Jaw Harp Music/Mouth Bow Music/Mouthbow and Song - Mbilou, Courtesy of Kakatsitsi Drummers.mp3"
+                }
+            ]
+        };
+
+        // Flat list of every song for the shuffle jukebox
+        const allSongs = Object.values(songs).flat();
+
+        const categoryLabels = {
+            jawharp: "Jaw Harp Examples",
+            harmonica: "Harmonica in the Blues",
+            mouthbow: "Mouth Bow Music"
+        };
+
+        // ── Category panel logic ────────────────────────────────────────
+        let activeCategory = null;
+        const jawPlayer = document.getElementById('jaw-player');
+
+        function showSongs(category) {
+            const panel = document.getElementById('song-panel');
+            const list = document.getElementById('song-list');
+            const title = document.getElementById('song-panel-title');
+            const nowPlaying = document.getElementById('now-playing');
+
+            if (activeCategory === category) {
+                panel.style.display = 'none';
+                jawPlayer.style.display = 'none';
+                nowPlaying.style.display = 'none';
+                jawPlayer.pause();
+                activeCategory = null;
+                document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+                return;
+            }
+
+            activeCategory = category;
+            document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + category).classList.add('active');
+
+            title.textContent = categoryLabels[category];
+            list.innerHTML = '';
+
+            songs[category].forEach(song => {
+                const li = document.createElement('li');
+                li.className = 'song-item';
+                const meta = song.year ? `${song.artist} &bull; ${song.year}` : song.artist;
+                li.innerHTML = `
+                    <span class="song-title">${song.title}</span>
+                    <span class="song-meta">${meta}</span>
+                `;
+                li.addEventListener('click', () => playSong(song, li));
+                list.appendChild(li);
+            });
+
+            panel.style.display = 'block';
+            jawPlayer.style.display = 'none';
+            nowPlaying.style.display = 'none';
+        }
+
+        function playSong(song, li) {
+            const nowPlaying = document.getElementById('now-playing');
+
+            // Pause shuffle if it was running
+            if (shuffleActive) stopShuffle();
+
+            document.querySelectorAll('.song-item').forEach(el => el.classList.remove('playing'));
+            li.classList.add('playing');
+
+            jawPlayer.src = song.file;
+            jawPlayer.style.display = 'block';
+            jawPlayer.play();
+
+            nowPlaying.textContent = '\u266a ' + song.title + ' \u2014 ' + song.artist;
+            nowPlaying.style.display = 'block';
+        }
+
+        // ── Shuffle jukebox logic ───────────────────────────────────────
+        let shuffleActive = false;
+        let shuffleQueue = [];
+        let shuffleIndex = 0;
+
+        const shufflePlayer = document.getElementById('shuffle-player');
+
+        function shuffleArray(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function showToast(song) {
+            const toast = document.getElementById('np-toast');
+            document.getElementById('np-title').textContent = song.title;
+            const metaText = song.year ? song.artist + '  \u2022  ' + song.year : song.artist;
+            document.getElementById('np-meta').textContent = metaText;
+            toast.style.display = 'flex';
+            toast.classList.remove('np-toast--in');
+            void toast.offsetWidth;
+            toast.classList.add('np-toast--in');
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('np-toast');
+            toast.classList.remove('np-toast--in');
+            setTimeout(() => { toast.style.display = 'none'; }, 350);
+        }
+
+        function playShuffleTrack() {
+            if (!shuffleActive) return;
+            if (shuffleIndex >= shuffleQueue.length) {
+                shuffleQueue = shuffleArray(allSongs);
+                shuffleIndex = 0;
+            }
+            const song = shuffleQueue[shuffleIndex++];
+            shufflePlayer.src = song.file;
+            shufflePlayer.play();
+            showToast(song);
+        }
+
+        shufflePlayer.addEventListener('ended', playShuffleTrack);
+
+        function stopShuffle() {
+            shuffleActive = false;
+            shufflePlayer.pause();
+            shufflePlayer.src = '';
+            const btn = document.getElementById('btn-shuffle');
+            btn.classList.remove('active');
+            btn.querySelector('.sidebar-icon').textContent = '\uD83D\uDD00';
+            hideToast();
+        }
+
+        function toggleShuffle() {
+            if (shuffleActive) {
+                stopShuffle();
+            } else {
+                // Pause any category track that may be playing
+                jawPlayer.pause();
+
+                shuffleActive = true;
+                shuffleQueue = shuffleArray(allSongs);
+                shuffleIndex = 0;
+                const btn = document.getElementById('btn-shuffle');
+                btn.classList.add('active');
+                btn.querySelector('.sidebar-icon').textContent = '\u23F9';
+                playShuffleTrack();
+            }
+        }
+    </script>
+</body>
+
+</html>

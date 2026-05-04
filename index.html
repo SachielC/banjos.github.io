@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banjos | Early Origins</title>
+    <meta name="description" content="Early origins of the Banjo in the United States">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fixed "Now Playing" toast — appears top-left during shuffle playback -->
+    <div id="np-toast" class="np-toast" style="display:none;">
+        <span class="np-label">&#9835; Now Playing&hellip;</span>
+        <span class="np-title" id="np-title"></span>
+        <span class="np-meta" id="np-meta"></span>
+        <button class="np-stop" onclick="toggleShuffle()" title="Stop">&#9646;&#9646;</button>
+    </div>
+    <header>
+        <h1>Banjos, Harps and the Blues</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Banjos</a></li>
+                <li><a href="jaw-harps.html">Jaw Harps</a></li>
+                <li><a href="blues.html">Blues &amp; Oral Histories</a></li>
+                <li><a href="map.html">Stylistic Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page wrapper holds sidebar + main content side by side -->
+    <div class="page-wrapper">
+
+        <!-- Sticky left sidebar with category selectors -->
+        <aside class="song-sidebar" id="song-sidebar">
+            <div class="sidebar-label">Click me for&hellip;</div>
+            <button class="sidebar-btn" id="btn-classic" onclick="showSongs('classic')">
+                <span class="sidebar-icon">&#9835;</span>
+                Early Black<br>Banjo Players
+            </button>
+            <button class="sidebar-btn" id="btn-modern" onclick="showSongs('modern')">
+                <span class="sidebar-icon">&#9835;</span>
+                Modern<br>Banjo Players
+            </button>
+            <button class="sidebar-btn" id="btn-caribbean" onclick="showSongs('caribbean')">
+                <span class="sidebar-icon">&#9835;</span>
+                Caribbean<br>Banjo Players
+            </button>
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-btn sidebar-btn--shuffle" id="btn-shuffle" onclick="toggleShuffle()">
+                <span class="sidebar-icon">&#x1F500;</span>
+                Something<br>Random
+            </button>
+
+            <!-- Dedicated audio element for the shuffle jukebox -->
+            <audio id="shuffle-player"></audio>
+
+            <!-- Song list panel that appears below the buttons -->
+            <div class="song-panel" id="song-panel" style="display:none;">
+                <div class="song-panel-title" id="song-panel-title"></div>
+                <ul class="song-list" id="song-list"></ul>
+                <audio id="banjo-player" controls style="width:100%; margin-top:0.75rem; display:none;"></audio>
+                <div class="now-playing" id="now-playing" style="display:none;"></div>
+            </div>
+        </aside>
+
+        <main>
+            <!-- Intro section -->
+            <section class="skeleton-header">
+                <h2>The Banjo</h2>
+                <p class="placeholder-text">The banjo is often viewed as a white instrument. When imagining a banjo
+                    player, one could not blame someone for imagining a white Appalachian playing a bluegrass tune in
+                    the rural countryside. This is, however, in stark contrast to the origins of the banjo, not only
+                    in the United States, but worldwide. While the instrument owes some of its origins to the African
+                    continent, the earliest banjos are contained in the American continent, with the earliest known
+                    instrument being found in Suriname, created by an enslaved person. This is in contrast to early
+                    investigations and discussions of the banjo, with many early archaeologists and ethnographers
+                    viewing the banjo as an instrument which was somehow carried over the middle passage from the
+                    African continent. While there are indeed many banjo-esque instruments contained within the
+                    African continent, more modern archaeologists, ethnographers, and musicologists view the banjo as
+                    an evolution of these previous musical instruments, created by enslaved individuals from many
+                    disparate groups, influenced by the existence of these &ldquo;plucked lutes&rdquo; in the African
+                    continent. Indeed, when we look at the written record, we see much evidence for &ldquo;four stringed
+                    guitar like instruments&rdquo; in the American continent, reported by colonizers in the greater and
+                    lesser
+                    antilles. This comes alongside real archeological findings, which document the development of the
+                    banjo
+                    in the American continent, evolving from a simpler, plant based four stringed instrument, to the
+                    more
+                    intricate instrument we see today, as African American musicians were able to gather more time and
+                    resources
+                    into the creation of the modern instrument. Some of the earliest examples of the banjo were found in
+                    the
+                    carribean, with a particualrly interesting example being the Hatian Banza, which was made from a
+                    hollowed
+                    out gourd and animal hide stretched over the end, which would have looked similar, but not identical
+                    to the
+                    attatched image of an early American banjo. The growth of the instrument over time is thus fairly
+                    well
+                    documented in the archaeological record, with early, proto-banjos being made of calabash gourds,
+                    stretched
+                    animal hides, or any other hollowable objects that would have been available to enslaved persons in
+                    the
+                    Americas. In Phillip B. Bollman's "The Banjo: Amercia's African Instrument", Bollman makes the
+                    argument that
+                    the modern banjo we see today was created from a creolization of multiple African instruments
+                    brought to the Americas,
+                    with the banjo thus being a unique creation from enslaved communities. When considering the
+                    evidence, this argument
+                    does seem to hold water.
+                </p>
+            </section>
+
+            <!-- Content section: text on left, both images stacked on right -->
+            <section class="skeleton-content">
+                <div class="placeholder-text">
+                    Early players of the banjo were present in enslaved communities, while also consisting of freed
+                    black individuals. Often times, music was heavily stifled as a form of control, but eventually,
+                    enslaved banjo players were required to play for enslavers and their communities, either in
+                    private or public fashions. This got to a point where it would even be depicted in racist works
+                    of fiction. This became extraordinarily popular as time went on, going from a niche, and
+                    persecuted art form to something people actually came to see of their own accord. Through this,
+                    including traveling shows, the banjo spread throughout the continent, as well as the Caribbean,
+                    with banjo players in the Caribbean developing their own style quite distinct from the North
+                    American Continent. This popularity and diffusion through culture, as one might expect, did not
+                    lead to a positive view of the enslaved individuals that pioneered the art form. Instead, banjo
+                    playing became a large subject of minstrel shows, with white actors donning blackface, and
+                    playing their own style of banjo, often distinct from the black players that originated the
+                    instrument. This led to the banjo picking up immense popularity, with the 1850s being the height
+                    of the instrument&rsquo;s popularity&hellip; especially among white southerners. While I have no
+                    direct evidence of this, from research, I suspect that these minstrel shows are a great part of
+                    the reason the banjo was eventually left behind by black communities. As newly emancipated
+                    individuals won their freedom post-civil war, there was increased access to resources, and
+                    carrying around an instrument which had become a symbol of oppression, I suspect was too much
+                    for some players to bear, but that is merely conjecture.
+                </div>
+                <div class="banjo-image-stack">
+                    <figure class="banjo-figure">
+                        <img src="Early Banjo.png" alt="Earliest Known Banjo in North America" class="banjo-image">
+                        <figcaption class="banjo-caption">Earliest Known Banjo, Now housed in the Wereldmuseum
+                            Rotterdam</figcaption>
+                    </figure>
+                    <figure class="banjo-figure">
+                        <img src="Banjo Painting.jpg" alt="The Banjo Lesson - Henry Ossawa Tanner" class="banjo-image">
+                        <figcaption class="banjo-caption">The Banjo Lesson - Henry Ossawa Tanner</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </main>
+    </div><!-- end .page-wrapper -->
+
+    <footer>
+        <p>Sources:<br>
+            https://collectie.wereldmuseum.nl/?query=search=Deeplink%20identifier=[obj_609575]&amp;showtype=record#/query/dd6ccea8-079c-47db-821d-58eef83bf5a2
+            <br>https://books.google.com/books?hl=en&amp;lr=&amp;id=2SZnDwAAQBAJ&amp;oi=fnd&amp;pg=PT8&amp;dq=banjo&amp;ots=t1V_mDgJE5&amp;sig=oxinKXtEUkiLP7EelXKDE519_sg#v=onepage&amp;q&amp;f=false
+            <br>https://www.jstor.org/stable/850790?seq=11
+            <br>https://frontporchcville.org/black-history-of-the-banjo/
+        </p>
+    </footer>
+
+    <script>
+        // ── Song catalogue ──────────────────────────────────────────────
+        const songs = {
+            classic: [
+                {
+                    title: "Can't Get a Letter from Down the Road",
+                    artist: "Elizabeth Cotten",
+                    year: "~1930",
+                    file: "Banjo Songs/Old American Banjo/Can't Get a Letter from Down the Road - Elizebeth Cotten, ~ 1930.mp3"
+                },
+                {
+                    title: "Old Corn Liquor",
+                    artist: "Joe & Odell Thompson",
+                    year: "~1920",
+                    file: "Banjo Songs/Old American Banjo/Old Corn Liquor, Joe & Odell Thompson, ~1920.mp3"
+                }
+            ],
+            modern: [
+                {
+                    title: "Mountain Banjo",
+                    artist: "Rhiannon Giddens",
+                    year: "2022",
+                    file: "Banjo Songs/Modern Banjo/Mountain Banjo - Rhiannon Giddens, 2022.mp3"
+                },
+                {
+                    title: "Jonestown Blues",
+                    artist: "Hubby Jenkins",
+                    year: "2024",
+                    file: "Banjo Songs/Modern Banjo/Jonestown Blues - Hubby Jenkins.mp3"
+                },
+                {
+                    title: "I'm On My Way",
+                    artist: "Rhiannon Giddens",
+                    year: "2019",
+                    file: "Banjo Songs/Modern Banjo/I'm On My Way - Rhiannon Giddens.mp3"
+                }
+            ],
+            caribbean: [
+                {
+                    title: "Untitled",
+                    artist: "Jamaican Mento Band",
+                    year: "2009",
+                    file: "Banjo Songs/Carribean Banjo/Untitled - Jamaican Mento Band, 2009.mp3"
+                },
+                {
+                    title: "Jolly Boys Live in Poland",
+                    artist: "Jolly Boys",
+                    year: "2014",
+                    file: "Banjo Songs/Carribean Banjo/Jolly Boys Live in Poland 2014.mp3"
+                }
+            ]
+        };
+
+        // Flat list of every song for the shuffle jukebox
+        const allSongs = Object.values(songs).flat();
+
+        const categoryLabels = {
+            classic: "Early Banjo Players",
+            modern: "Modern Banjo Players",
+            caribbean: "Caribbean Banjo Players"
+        };
+
+        // ── Category panel logic ────────────────────────────────────────
+        let activeCategory = null;
+
+        function showSongs(category) {
+            const panel = document.getElementById('song-panel');
+            const list = document.getElementById('song-list');
+            const title = document.getElementById('song-panel-title');
+            const player = document.getElementById('banjo-player');
+            const nowPlaying = document.getElementById('now-playing');
+
+            if (activeCategory === category) {
+                panel.style.display = 'none';
+                player.style.display = 'none';
+                nowPlaying.style.display = 'none';
+                player.pause();
+                activeCategory = null;
+                document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+                return;
+            }
+
+            activeCategory = category;
+            document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + category).classList.add('active');
+
+            title.textContent = categoryLabels[category];
+            list.innerHTML = '';
+
+            songs[category].forEach(song => {
+                const li = document.createElement('li');
+                li.className = 'song-item';
+                li.innerHTML = `
+                    <span class="song-title">${song.title}</span>
+                    <span class="song-meta">${song.artist} &bull; ${song.year}</span>
+                `;
+                li.addEventListener('click', () => playSong(song, li));
+                list.appendChild(li);
+            });
+
+            panel.style.display = 'block';
+            player.style.display = 'none';
+            nowPlaying.style.display = 'none';
+        }
+
+        function playSong(song, li) {
+            const player = document.getElementById('banjo-player');
+            const nowPlaying = document.getElementById('now-playing');
+
+            // Pause shuffle jukebox if it was running
+            if (shuffleActive) stopShuffle();
+
+            document.querySelectorAll('.song-item').forEach(el => el.classList.remove('playing'));
+            li.classList.add('playing');
+
+            player.src = song.file;
+            player.style.display = 'block';
+            player.play();
+
+            nowPlaying.textContent = '\u266a ' + song.title + ' \u2014 ' + song.artist;
+            nowPlaying.style.display = 'block';
+        }
+
+        // ── Shuffle jukebox logic ───────────────────────────────────────
+        let shuffleActive = false;
+        let shuffleQueue = [];
+        let shuffleIndex = 0;
+
+        const shufflePlayer = document.getElementById('shuffle-player');
+
+        // Fisher-Yates shuffle
+        function shuffleArray(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function showToast(song) {
+            const toast = document.getElementById('np-toast');
+            document.getElementById('np-title').textContent = song.title;
+            document.getElementById('np-meta').textContent = song.artist + '  \u2022  ' + song.year;
+            toast.style.display = 'flex';
+            // Re-trigger slide-in animation
+            toast.classList.remove('np-toast--in');
+            void toast.offsetWidth; // force reflow
+            toast.classList.add('np-toast--in');
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('np-toast');
+            toast.classList.remove('np-toast--in');
+            setTimeout(() => { toast.style.display = 'none'; }, 350);
+        }
+
+        function playShuffleTrack() {
+            if (!shuffleActive) return;
+            // Reshuffle when we've exhausted the queue
+            if (shuffleIndex >= shuffleQueue.length) {
+                shuffleQueue = shuffleArray(allSongs);
+                shuffleIndex = 0;
+            }
+            const song = shuffleQueue[shuffleIndex++];
+            shufflePlayer.src = song.file;
+            shufflePlayer.play();
+            showToast(song);
+        }
+
+        shufflePlayer.addEventListener('ended', playShuffleTrack);
+
+        function stopShuffle() {
+            shuffleActive = false;
+            shufflePlayer.pause();
+            shufflePlayer.src = '';
+            const btn = document.getElementById('btn-shuffle');
+            btn.classList.remove('active');
+            btn.querySelector('.sidebar-icon').textContent = '\uD83D\uDD00';
+            hideToast();
+        }
+
+        function toggleShuffle() {
+            if (shuffleActive) {
+                stopShuffle();
+            } else {
+                // Pause any category track before starting shuffle
+                const banjoPlayer = document.getElementById('banjo-player');
+                banjoPlayer.pause();
+
+                shuffleActive = true;
+                shuffleQueue = shuffleArray(allSongs);
+                shuffleIndex = 0;
+                const btn = document.getElementById('btn-shuffle');
+                btn.classList.add('active');
+                btn.querySelector('.sidebar-icon').textContent = '\u23F9';
+                playShuffleTrack();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early Blues &amp; Oral Histories | Early Origins</title>
+    <meta name="description" content="Early origins of the Blues and oral histories in the United States">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fixed "Now Playing" toast — appears top-left during shuffle playback -->
+    <div id="np-toast" class="np-toast" style="display:none;">
+        <span class="np-label">&#9835; Now Playing&hellip;</span>
+        <span class="np-title" id="np-title"></span>
+        <span class="np-meta" id="np-meta"></span>
+        <button class="np-stop" onclick="toggleShuffle()" title="Stop">&#9646;&#9646;</button>
+    </div>
+
+    <header>
+        <h1>Banjos, Harps and the Blues</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Banjos</a></li>
+                <li><a href="jaw-harps.html">Jaw Harps</a></li>
+                <li><a href="blues.html" class="active">Blues &amp; Oral Histories</a></li>
+                <li><a href="map.html">Stylistic Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page wrapper holds sidebar + main content side by side -->
+    <div class="page-wrapper">
+
+        <!-- Sticky left sidebar with category selectors -->
+        <aside class="song-sidebar" id="song-sidebar">
+            <div class="sidebar-label">Click me for&hellip;</div>
+
+            <button class="sidebar-btn" id="btn-earlyblues" onclick="showSongs('earlyblues')">
+                <span class="sidebar-icon">&#9835;</span>
+                Early <br>Blues
+            </button>
+
+            <button class="sidebar-btn" id="btn-interview" onclick="showSongs('interview')">
+                <span class="sidebar-icon">&#127908;</span>
+                Oral<br>Histories
+            </button>
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-btn sidebar-btn--shuffle" id="btn-shuffle" onclick="toggleShuffle()">
+                <span class="sidebar-icon">&#x1F500;</span>
+                Something<br>Random
+            </button>
+
+            <!-- Dedicated audio element for the shuffle jukebox -->
+            <audio id="shuffle-player"></audio>
+
+            <!-- Song list panel that appears below the buttons -->
+            <div class="song-panel" id="song-panel" style="display:none;">
+                <div class="song-panel-title" id="song-panel-title"></div>
+                <ul class="song-list" id="song-list"></ul>
+                <audio id="blues-player" controls style="width:100%; margin-top:0.75rem; display:none;"></audio>
+                <div class="now-playing" id="now-playing" style="display:none;"></div>
+            </div>
+        </aside>
+
+        <main>
+            <!-- Intro section -->
+            <section class="skeleton-header">
+                <h2>Early Blues &amp; Oral Histories</h2>
+                <p class="placeholder-text">The banjo is now, and has been for many years, an instrument played
+                    primarily by white musicians. The jaw harp has long since faded into obscurity as an instrument most
+                    people have probably never heard of. While some conjecture is done as to the work of putting down
+                    the
+                    banjo and picking up the guitar in black communities post emancipation, I think much of the
+                    motivation can be seen in the material presented. As stated earlier, I do think minstrel shows and
+                    perceptions of such played a large part in the banjo becoming a white instrument, especially as
+                    during the 1850s, many, many white households sought out banjos, both to listen to and to play. In
+                    this way, we see the emergence of the guitar as the primary instrument of the blues, as many
+                    musicians were free to purchase one, or in rare cases build them, and play and learn in their own
+                    style. In doing research, I wanted to look into oral histories, to understand where early blues
+                    musicians may have drawn their inspirations. One of the best examples of these, is Muddy
+                    Waters&rsquo;
+                    sessions for the library of congress. One of the most influential musicians of all time, Muddy
+                    Waters
+                    was born somewhere around 1913, and lived on a plantation for much of his youth. Engrained into the
+                    delta blues scene as one can be, we can look to his interviews as a window into how the transitional
+                    period post-reconstruction may have looked like for black musicians. In listening to these
+                    recordings,
+                    I find a number of selections and quotes that showcase some interesting notes about the origins of
+                    the
+                    music he was creating. When discussing his guitar playing and style, he notes influence from
+                    musicians
+                    like Robert Johnson, and Son House, both slightly predating Waters. Perhaps the most interesting
+                    part
+                    of the whole interview is Muddy Waters&rsquo; statement of his guitar tuning, being Spanish Tuning.
+                    Of note, is that Spanish tuning is almost identical to traditional African American Banjo tuning,
+                    (or
+                    even completely identical in some cases). Perhaps this is coincidence, but I find it far more likely
+                    that this tuning came from banjo players moving to guitar, and keeping tunings consistent.
+                </p>
+            </section>
+
+            <!-- First content section: Muddy Waters image + Son House text -->
+            <section class="skeleton-content">
+                <figure class="banjo-figure">
+                    <img src="Muddy.png" alt="Muddy Waters" class="banjo-image">
+                    <figcaption class="banjo-caption">Muddy Waters, probably around 1935</figcaption>
+                </figure>
+                <div class="placeholder-text">
+                    Another interesting find from the catalog is an interview done with Son House (referenced above)
+                    done in 1965. Being conducted in 1965, there is much to do about the preaching career of House, but
+                    one interesting snippet sneaks out. House was a contemporary of Robert Johnson and Charley Patton,
+                    who both died exceptionally young, around the same time. When speaking about his origins in music,
+                    House speaks extensively about work songs, both on plantations as well as during his time as a
+                    railroad worker. We can see how disparate groups may have eventually come together to form new
+                    styles of music. Another sticking point is the repeated suggestion that guitar was seen as the
+                    devil&rsquo;s instrument. This serves to position guitar in an interesting place in the United
+                    States circa 1910 ish, when House would have been growing up and learning music. As most music at
+                    the time was played on horns and strings, it seems that the banjo would have been the dominant
+                    fretted, handheld, solo instrument among the white south. This positions guitar as an instrument
+                    perfect for nascent black communities, who could purchase them for relatively cheap (House claims
+                    his first was $1.50, or ~$50 today), and learn them from banjo players, or on their own. Music is
+                    often the art of the oppressed, and this often means making do with what you have. As weird as it
+                    sounds, in some cases, it seems that the guitar was the instrument that best filled that niche.
+                </div>
+            </section>
+
+            <!-- Second content section: oral history placeholder -->
+            <section class="skeleton-content">
+                <div class="placeholder-text">The last oral history I looked at was Lead Belly. Born in 1888 (probably),
+                    he was almost certainly around for the origins of the blues, and the transition from the banjo to
+                    the guitar. When asked about the origin of the blues, he explicitly states that the term originated
+                    during the time of enslavement, stating “when a white man had the blues… he had nothing to worry
+                    about; but the colored man, in them times, it was hard [shift?], wakin’ up in the morning… and lay
+                    down at night, worry about, nine, ten o’clock, feedin’ horses and milkin’ cows, drying up the
+                    sheets… every morning, so when the people in them times, they’d be sad and feelin’ bad, they’d sing
+                    blues! They didn’t know how to sing nothin’ else, but that old feelin’ come to ‘em, that’s what they
+                    called the blues!”. While obviously, histories like these are not to be taken at face value, they
+                    are certainly to be valued as important pieces of evidence, especially primary sources like Lead
+                    Belly. This is all to say, musicology is hard, and I hope to see more archeological digging into
+                    this area, considering how poignant this music has been and still is in our culture today! </div>
+            </section>
+        </main>
+    </div><!-- end .page-wrapper -->
+
+    <footer>
+        <p>Sources:<br>
+            [ Footer: Copyright &amp; Additional Links ]
+        </p>
+    </footer>
+
+    <script>
+        // ── Song catalogue ──────────────────────────────────────────────
+        const songs = {
+            earlyblues: [
+                {
+                    title: "Burr Clover Farm Blues",
+                    artist: "Muddy Waters",
+                    year: "1941",
+                    file: "blues html music/Early Modern Blues/Burr Clover Farm Blues - Muddy Waters.mp3"
+                },
+                {
+                    title: "Death Letter Blues",
+                    artist: "Son House",
+                    year: "~1965 (likely much older)",
+                    file: "blues html music/Early Modern Blues/Death Letter Blues - Son House.mp3"
+                },
+                {
+                    title: "Walking Blues",
+                    artist: "Robert Johnson",
+                    year: "1936",
+                    file: "blues html music/Early Modern Blues/Walking Blues - Robert Johnson.mp3"
+                },
+                {
+                    title: "Where Did You Sleep Last Night / In the Pines",
+                    artist: "Lead Belly",
+                    year: "~1935 (origin ~1870s)",
+                    file: "blues html music/Early Modern Blues/Where Did you Sleep Last Night - Lead Belly.mp3"
+                }
+            ],
+            interview: [
+                {
+                    title: "Interview #1 (Plantation Recording)",
+                    artist: "Muddy Waters",
+                    year: "1941",
+                    file: "blues html music/Muddy Waters Interview Clip/Muddy Waters' Interview %231 (Plantation Recording).mp3"
+                },
+                {
+                    title: "Leadbelly Talking About the Blues",
+                    artist: "Leadbelly",
+                    year: "1939",
+                    file: "blues html music/Muddy Waters Interview Clip/Leadbelly talking about the blues (1939).mp3"
+                }
+            ]
+        };
+
+        // Shuffle pool = Early Modern Blues ONLY (interview excluded)
+        const shuffleSongs = songs.earlyblues;
+
+        const categoryLabels = {
+            earlyblues: "Early Blues",
+            interview: "Muddy Waters Interview"
+        };
+
+        // ── Category panel logic ────────────────────────────────────────
+        let activeCategory = null;
+        const bluesPlayer = document.getElementById('blues-player');
+
+        function showSongs(category) {
+            const panel = document.getElementById('song-panel');
+            const list = document.getElementById('song-list');
+            const title = document.getElementById('song-panel-title');
+            const nowPlaying = document.getElementById('now-playing');
+
+            if (activeCategory === category) {
+                panel.style.display = 'none';
+                bluesPlayer.style.display = 'none';
+                nowPlaying.style.display = 'none';
+                bluesPlayer.pause();
+                activeCategory = null;
+                document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+                return;
+            }
+
+            activeCategory = category;
+            document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + category).classList.add('active');
+
+            title.textContent = categoryLabels[category];
+            list.innerHTML = '';
+
+            songs[category].forEach(song => {
+                const li = document.createElement('li');
+                li.className = 'song-item';
+                const meta = song.year ? `${song.artist} &bull; ${song.year}` : song.artist;
+                li.innerHTML = `
+                    <span class="song-title">${song.title}</span>
+                    <span class="song-meta">${meta}</span>
+                `;
+                li.addEventListener('click', () => playSong(song, li));
+                list.appendChild(li);
+            });
+
+            panel.style.display = 'block';
+            bluesPlayer.style.display = 'none';
+            nowPlaying.style.display = 'none';
+        }
+
+        function playSong(song, li) {
+            const nowPlaying = document.getElementById('now-playing');
+
+            // Pause shuffle if running
+            if (shuffleActive) stopShuffle();
+
+            document.querySelectorAll('.song-item').forEach(el => el.classList.remove('playing'));
+            li.classList.add('playing');
+
+            bluesPlayer.src = song.file;
+            bluesPlayer.style.display = 'block';
+            bluesPlayer.play();
+
+            nowPlaying.textContent = '\u266a ' + song.title + ' \u2014 ' + song.artist;
+            nowPlaying.style.display = 'block';
+        }
+
+        // ── Shuffle jukebox logic (Early Modern Blues only) ─────────────
+        let shuffleActive = false;
+        let shuffleQueue = [];
+        let shuffleIndex = 0;
+
+        const shufflePlayer = document.getElementById('shuffle-player');
+
+        function shuffleArray(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function showToast(song) {
+            const toast = document.getElementById('np-toast');
+            document.getElementById('np-title').textContent = song.title;
+            const metaText = song.year ? song.artist + '  \u2022  ' + song.year : song.artist;
+            document.getElementById('np-meta').textContent = metaText;
+            toast.style.display = 'flex';
+            toast.classList.remove('np-toast--in');
+            void toast.offsetWidth;
+            toast.classList.add('np-toast--in');
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('np-toast');
+            toast.classList.remove('np-toast--in');
+            setTimeout(() => { toast.style.display = 'none'; }, 350);
+        }
+
+        function playShuffleTrack() {
+            if (!shuffleActive) return;
+            if (shuffleIndex >= shuffleQueue.length) {
+                shuffleQueue = shuffleArray(shuffleSongs);
+                shuffleIndex = 0;
+            }
+            const song = shuffleQueue[shuffleIndex++];
+            shufflePlayer.src = song.file;
+            shufflePlayer.play();
+            showToast(song);
+        }
+
+        shufflePlayer.addEventListener('ended', playShuffleTrack);
+
+        function stopShuffle() {
+            shuffleActive = false;
+            shufflePlayer.pause();
+            shufflePlayer.src = '';
+            const btn = document.getElementById('btn-shuffle');
+            btn.classList.remove('active');
+            btn.querySelector('.sidebar-icon').textContent = '\uD83D\uDD00';
+            hideToast();
+        }
+
+        function toggleShuffle() {
+            if (shuffleActive) {
+                stopShuffle();
+            } else {
+                // Pause any category track before starting
+                bluesPlayer.pause();
+
+                shuffleActive = true;
+                shuffleQueue = shuffleArray(shuffleSongs);
+                shuffleIndex = 0;
+                const btn = document.getElementById('btn-shuffle');
+                btn.classList.add('active');
+                btn.querySelector('.sidebar-icon').textContent = '\u23F9';
+                playShuffleTrack();
+            }
+        }
+    </script>
+</body>
+
+</html>

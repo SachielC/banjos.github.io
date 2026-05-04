@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylistic Map | Early Origins</title>
+    <meta name="description" content="Map showing regional stylistic differences in American roots music">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fixed "Now Playing" toast -->
+    <div id="np-toast" class="np-toast" style="display:none;">
+        <span class="np-label">&#9835; Now Playing&hellip;</span>
+        <span class="np-title" id="np-title"></span>
+        <span class="np-meta" id="np-meta"></span>
+        <button class="np-stop" onclick="stopMapAudio()" title="Stop">&#9646;&#9646;</button>
+    </div>
+
+    <!-- The Future Overlay -->
+    <div id="future-overlay" class="future-overlay">
+        <h2 style="color: #fff; font-family: sans-serif; margin-bottom: 2rem;">The Future of the Blues...</h2>
+        <div style="max-width: 500px; padding: 1rem;">
+            <img src="The Map/Future!/Eddie Hazel w Funkadelic.png" alt="Funkadelic"
+                class="banjo-image interactive-photo" id="future-photo" onclick="playFutureAudio()"
+                title="Click to Play">
+            <button onclick="stopAllAudio()"
+                style="display: block; margin: 10px auto; padding: 0.5rem 1rem; background: #555; color: #fff; border: none; cursor: pointer; border-radius: 4px;">Pause
+                Music</button>
+        </div>
+        <p style="color: #ccc; margin-top: 1rem; max-width: 600px; text-align: left;">
+            As all things do, the blues evolved. With the British invasion of the 60s and 70s well underway, the public
+            no longer saught out blues music, especially
+            among the white lister base who was drawn to more progressive acts, particularly coming out of the UK. This
+            is not to say that blues music died out however,
+            as practically every British artist who migrated to the United States, be it the Beatles, Rolling Stones, or
+            any other group, owed a debt to the black blues musicians that
+            predated them, with many (but not all of them) crediting their sound to the black artists of the United
+            States. Black artists in the United States continued to evolve
+            as well, with artists like Jimi Hendrix, Miles Davis, and Funkadelic pushing the boundries of what the blues
+            (and jazz) could be. This would of course, eventually lead to music
+            like funk, disco, soul, R&B, and of course, eventually hip hop, just among black artists. Take a modern song
+            like All Night by Beyonce. It takes just a few steps to tie this
+            seemingly completely different song to artists like Muddy Waters and Sister Rosetta Tharpe. So here's the
+            excercize: All Night is emblematic of a pop style of R&B. Beyonce of course
+            got her start in Destiny's Child, which certaintly influenced her later work. Destiny's Child owed lots of
+            its style to the sounds of R&B from the late 80s and 90s, such as artsits like
+            SWV and TLC. Listen to both of these artists, lets say Waterfalls by TLC. Waterfalls clearly builds upon
+            aspects of disco and funk, so we can draw this back to another disco-funk artist,
+            lets say Diana Ross. Listen to Upside Down, written by Nile Rodgers of Chic. While I could go further into
+            the stylistic changes that went from Blues to Funk to Disco (listen to the attatched
+            song by Funkadelic), Nile Rodgers credits much of his style to influence from Jimi Hendrix, who extensivley
+            covered and emulated the blues greats before him.
+            Seriously, you can listen to this chain and hear the music develop over time, which is amazing. And of
+            course, none of this music exists at all, without the people before all of
+            these artists, who created banjos with the materials around them in order to foster community with the
+            individuals around them they shared their condition with.
+        </p>
+
+        <div class="future-timeline-wrapper">
+            <h3 style="color: #fff; font-family: sans-serif; margin-bottom: 1rem;">The Evolution</h3>
+            <div class="future-timeline">
+                <div class="timeline-node" onclick="playTimeline('jimi')" style="cursor: pointer;">Jimi Hendrix</div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node" onclick="playTimeline('nile')" style="cursor: pointer;">Nile Rodgers (Chic)
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node" onclick="playTimeline('diana')" style="cursor: pointer;">Diana Ross</div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node" onclick="playTimeline('tlc')" style="cursor: pointer;">TLC</div>
+                <div class="timeline-line"></div>
+                <div class="timeline-node" onclick="playTimeline('beyonce')" style="cursor: pointer;">Beyoncé</div>
+            </div>
+
+            <div id="timeline-display" style="margin-top: 2rem; display: none; text-align: center;">
+                <img id="timeline-image" src="" alt="Timeline Artist"
+                    style="max-width: 100%; max-height: 400px; border: 2px solid #555; border-radius: 8px;">
+                <div id="timeline-now-playing"
+                    style="color: #0f0; margin-top: 1rem; font-weight: bold; font-size: 1.2rem;"></div>
+                <button onclick="stopAllAudio()"
+                    style="margin-top: 1rem; padding: 0.5rem 1rem; background: #555; color: #fff; border: none; cursor: pointer; border-radius: 4px;">Pause
+                    Music</button>
+            </div>
+        </div>
+
+        <button onclick="leaveFuture()"
+            style="margin-top: 2rem; padding: 0.5rem 1rem; background: #333; color: #fff; border: 1px solid #555; cursor: pointer;">Return
+            to the Map</button>
+    </div>
+
+    <header>
+        <h1>Banjos, Harps and the Blues</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Banjos</a></li>
+                <li><a href="jaw-harps.html">Jaw Harps</a></li>
+                <li><a href="blues.html">Blues &amp; Oral Histories</a></li>
+                <li><a href="map.html" class="active">Stylistic Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- Sidebar for the Map Data -->
+        <aside class="song-sidebar" id="song-sidebar" style="min-height: 400px;">
+            <div id="sidebar-empty-state"
+                style="padding: 2rem 1rem; text-align: center; color: #f4ecd8; font-style: italic; line-height: 1.4;">
+                Welcome to the map! Click on a reigon to explore music across the world and through time!
+            </div>
+
+            <div id="sidebar-content" style="display: none;">
+                <h3 id="panel-location-title"
+                    style="margin-bottom: 0.5rem; color: #f4ecd8; border-bottom: 1px solid var(--accent); padding-bottom: 0.5rem;">
+                    Location Name</h3>
+                <h4 id="panel-musician-name" style="margin-bottom: 1rem; color: #d7ccc8;">Musician Name</h4>
+
+                <figure class="banjo-figure" style="align-items: center; margin-bottom: 1rem;">
+                    <!-- The interactive photo that plays the track -->
+                    <img id="panel-photo" src="" alt="Musician" class="banjo-image interactive-photo"
+                        onclick="playMapAudio()" title="Click to play track">
+                    <figcaption class="banjo-caption"
+                        style="text-align: center; margin-top: 0.5rem; font-size: 0.85rem;">Click photo to play
+                        track
+                    </figcaption>
+                </figure>
+
+                <audio id="map-player" style="display: none;" controls></audio>
+
+                <div id="panel-synopsis" class="synopsis-box">
+                    [ Synopsis goes here ]
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <section class="skeleton-header">
+                <h2>Stylistic Map Across the US</h2>
+                <p class="placeholder-text">Explore how reigons and time period affected the music that was played by
+                    Bluesmen during the 20th century.
+                    Click on a reigon and time period to learn about a specific artist, listen to one of their songs,
+                    and try to connect the dots as to how
+                    they may have learned from others before and around them.
+                </p>
+            </section>
+
+            <!-- Timeline Adjuster -->
+            <div class="timeline-container">
+                <button class="timeline-btn active" onclick="setDecade('1930s')" id="btn-1930s">1930s</button>
+                <button class="timeline-btn" onclick="setDecade('1950s')" id="btn-1950s">1950s</button>
+                <button class="timeline-btn" onclick="setDecade('1960s')" id="btn-1960s">1960s</button>
+                <button class="timeline-btn" onclick="setDecade('future')" id="btn-future">The Future</button>
+            </div>
+
+            <section class="skeleton-map-container">
+                <div class="map-viewport" id="map-viewport">
+                    <!-- Zoom Out Button -->
+                    <button onclick="zoomOut()"
+                        style="position: absolute; top: 10px; right: 10px; z-index: 10; padding: 0.5rem 1rem; background: var(--bg-color); color: var(--nav-text); border: 2px solid var(--accent); border-radius: 4px; cursor: pointer; font-family: inherit; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                        &#x1F50D; Zoom Out
+                    </button>
+                    <!-- A stylized representation of the US south/midwest -->
+                    <svg viewBox="0 0 1000 600" class="map-svg" id="map-svg" preserveAspectRatio="xMidYMid meet">
+
+                        <!-- Actual Map Background Image -->
+                        <image href="The Map/US Map Maine thru Texas.png" x="0" y="0" width="1000" height="600"
+                            preserveAspectRatio="xMidYMid slice" opacity="0.8" />
+
+                        <!-- Texas -->
+                        <path id="region-texas" class="map-region active"
+                            d="M 100,370 L 190,370 L 190,470 L 350,470 L 350,640 L 50,640 L 0,520 L 100,520 Z"
+                            onclick="clickRegion('texas')" />
+                        <text x="175" y="495" font-family="serif" font-size="20" fill="#fff" text-anchor="middle"
+                            pointer-events="none">Texas</text>
+
+                        <!-- Tennessee -->
+                        <path id="region-tennessee" class="map-region active"
+                            d="M 485,360 L 460,420 L625,405  L 700,340 Z" onclick="clickRegion('tennessee')" />
+                        <text x="550" y="390" font-family="serif" font-size="20" fill="#fff" text-anchor="middle"
+                            pointer-events="none">Tennessee</text>
+
+                        <!-- Mississippi Delta -->
+                        <path id="region-delta" class="map-region active"
+                            d="M 525,500 L 550,525 L 580,500   L 530,480 Z" onclick="clickRegion('delta')" />
+                        <text x="540" y="500" font-family="serif" font-size="20" fill="#fff" text-anchor="middle"
+                            pointer-events="none">Delta</text>
+
+                        <!-- Chicago -->
+                        <circle id="region-chicago" class="map-region active" cx="485" cy="160" r="25"
+                            onclick="clickRegion('chicago')" />
+                        <text x="485" y="165" font-family="serif" font-size="20" fill="#fff" text-anchor="middle"
+                            pointer-events="none">Chicago</text>
+
+                        <!-- Compass Rose -->
+                        <g transform="translate(150, 450) scale(0.5)" opacity="0.6">
+                            <circle cx="0" cy="0" r="40" fill="none" stroke="#5d4037" stroke-width="2" />
+                            <path d="M 0,-50 L 10,-10 L 50,0 L 10,10 L 0,50 L -10,10 L -50,0 L -10,-10 Z"
+                                fill="#8d6e63" />
+                            <text x="0" y="-60" font-family="serif" font-size="24" fill="#5d4037"
+                                text-anchor="middle">N</text>
+                        </g>
+
+                    </svg>
+                </div>
+                <div class="placeholder-text" style="font-size: 0.9rem; text-align: center;">
+                    Note from the editor: I am obviously missing so many artists and reigons, particularly Louisiana
+                    style, which affeced artsists such as
+                    John Lee Hooker and Buddy Guy. Since 95% of my research was done into the archeological aspects of
+                    this project, this section is mostly drawing on
+                    my own reserved knowledge and some quick dives into the lives of these artists. This is in no way
+                    meant to be exhaustive, but I do think it gives a
+                    good musiciological overivew of how the genre developed over time.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Sources:<br>[ Footer: Copyright &amp; Additional Links ]</p>
+    </footer>
+
+    <!-- Audio element for the future track -->
+    <audio id="future-player" src="The Map/Future!/Red Hot Mama - Funkadelic.mp3"></audio>
+    <audio id="timeline-player" src=""></audio>
+
+    <script>
+        // ── Data Structure for the Map ──────────────────────────────────────────
+        const mapData = {
+            '1930s': {
+                texas: {
+                    title: "Wichita Falls Blues",
+                    artist: "T-Bone Walker",
+                    audio: "The Map/Texas/30s Texas/Wichita Falls Blues - T-Bone Walker.mp3",
+                    image: "The Map/Texas/30s Texas/TBONE.png",
+                    synopsis: "Texas Blues are characterized by hard grooves and swinging rythyms, often with heavy swing. T Bone Walker, a pioneer of music in all forms, is considered one of the progenitors of Texas Blues. A multiinstrumentalist, he was a virtuoso on the guitar, piano, banjo and saxophone. He was a gifted songwriter and vocalist, and his music was highly influential on many other musicians, particularly in Texas."
+                },
+                tennessee: {
+                    title: "St. Louis Blues (1929)",
+                    artist: "Bessie Smith",
+                    audio: "The Map/Tennesee/30s Tennesee/Bessie Smith - St.Louis Blues (1929).mp3",
+                    image: "The Map/Tennesee/30s Tennesee/Bessie Smith.png",
+                    synopsis: "Bessie Smith, or \"The Empress of the Blues\" was a powerful jazz and blues singer in the early days of the art form. Known for her powerful and expressive voice, Smith was one of the most commercially successful female recording artists of the 1920s and 1930s. Here we see a song that exemplifies the more melodic and symphonic nature of Tennessee Blues, especially in the early days, as it influenced jazz."
+                },
+                delta: {
+                    title: "A Spoonful Blues",
+                    artist: "Charley Patton",
+                    audio: "The Map/Delta/Delta 30s/Charley Patton - A Spoonful Blues.mp3",
+                    image: "The Map/Delta/Delta 30s/Charley Patton.png",
+                    synopsis: "Perhaps more than any other artist here, Charley Patton may be the most important figure, not only in blues music but in the history of modern American Music. A virtuoso on guitar, we hear an early example of the laid back, truly sad style of playing that dominated the delta. Note the slide on the guitar!"
+                },
+                chicago: {
+                    title: "Uhm",
+                    artist: "Missing!",
+                    audio: "",
+                    image: "The Map/Chicago/1930/Not Here Yet!.png",
+                    synopsis: "The Chicago Blues by all accounts, do not exist yet. This will not happen until Chess Records opens its doors in the 1950s. Some blues musicians did exist in Chicago at this time, but their impact is marginal, and recordings are exceptionally rare."
+                }
+            },
+            '1950s': {
+                texas: {
+                    title: "Mojo Hand",
+                    artist: "Lightnin Hopkins",
+                    audio: "The Map/Texas/50s Texas/Mojo Hand - Lightnin Hopkins.mp3",
+                    image: "The Map/Texas/50s Texas/Screenshot 2026-05-04 153041.png",
+                    synopsis: "Lightnin Hopkins was another pioneer of Texas Blues, known for sounding like an entire band just on the guitar. Here, we see an early version of the Texas Shuffle, which influenced music so much, he was inducted into the Rock and Roll Hall of Fame upon its founding."
+                },
+                tennessee: {
+                    title: "Smokestack Lightning",
+                    artist: "Howlin' Wolf",
+                    audio: "The Map/Tennesee/50s Tennesee/Smokestack Lightning.mp3",
+                    image: "The Map/Tennesee/50s Tennesee/Howlin WOlf.png",
+                    synopsis: "Howlin' Wolf, as you will hear, has one of the most distinctive voices of any singer ever. A band leader born in tennessee, Wolf eventually moved to Chicago, where he would help to found the electric blues scene that so affected the trajectory of the musical world globally."
+                },
+                delta: {
+                    title: "Mannish Boy",
+                    artist: "Muddy Waters",
+                    audio: "The Map/Delta/Delta 50s/Mannish Boy - Muddy Waters.mp3",
+                    image: "The Map/Delta/Delta 50s/Muddy.png",
+                    synopsis: "Some bias here (I adore Muddy Waters), but to me this is the birth of Rock music. Waters was a protege of Son House, who toured with Patton. With a more raw and percussive feel than other delta musicians, Muddy Waters would go on to influence basically every guitarist who lived after him."
+                },
+                chicago: {
+                    title: "Mannish Boy",
+                    artist: "Muddy Waters",
+                    audio: "The Map/Chicago/1950/Muddy Waters - Mannish Boy Electric.mp3",
+                    image: "The Map/Chicago/1950/Muddy Mural.png",
+                    synopsis: "A repeat artist and song! This is not a mistake. Listen to both recordings of Mannish boy, one done in the Delta, and the other in Chicago. While the feel is similar and the tune identical in structure, we see the shift towards the electric blues which Muddy helped pioneer. Listen for the harder rythym and swing, which came from Texas, and the orchestration which came from Nashville and Memphis."
+                }
+            },
+            '1960s': {
+                texas: {
+                    title: "San-Ho-Zay",
+                    artist: "Freddie King",
+                    audio: "The Map/Texas/70s Texas/San-Ho-Zay - Freddie King.mp3",
+                    image: "The Map/Texas/70s Texas/Freddie.png",
+                    synopsis: "Here we see the logical conclustion of Texas Blues and the Texas Shuffle. Freddie King, one of the three \"Kings\" of the blues, was known for his powerful voice as well as instrumentals. Here we see a particular example demonstrating his percussive style of play, similar to Hopkins. For an even stronger shuffle, see \"The Stumble\"."
+                },
+                tennessee: {
+                    title: "Born Under A Bad Sign",
+                    artist: "Albert King",
+                    audio: "The Map/Tennesee/70s Tenesee/Albert King - Born Under A Bad Sign.mp3",
+                    image: "The Map/Tennesee/70s Tenesee/Albert.png",
+                    synopsis: "Another King! Albert King was left handed, and often played his Gibson Flying V upside down and backwards. A progenitor of electric and symphonic blues, Albert was best known for blending multiple styles, and playing oustide of the traditiional 12-bar format. Here is my favorite song on this list, which exemplifies this style."
+                },
+                delta: {
+                    title: "How Blue Can You Get",
+                    artist: "B.B. King",
+                    audio: "The Map/Delta/Delta 70s/How Blue Can You Get - BB.mp3",
+                    image: "The Map/Delta/Delta 70s/BB.png",
+                    synopsis: "Another King! B.B. King is considered by many to be the greatest guitarist of all time, blending jazzy feels into traditional delta style melodies. B.B. King was an inspiration for such guitarsts as Jimi Hendrix, Stevie Ray Vaughn and Eric Clapton, and often shared his style of playing and wisdom with those outside of traditional blues circles, helping to propel the genre into the modern era."
+                },
+                chicago: {
+                    title: "One Bourbon, One Scotch, One Beer",
+                    artist: "John Lee Hooker",
+                    audio: "The Map/Chicago/1960s/1b1s1b.mp3",
+                    image: "The Map/Chicago/1960s/JLH.png",
+                    synopsis: "John Lee Hooker was a musician, who helped influence many styles, particularly boogie woogie, which went on to influence funk and R&B. Hooker is a particularly good example of the fusion sound that Chicago blues eminated, with influences from The Delta, Texas, Lousiana and some from Memphis. Listen to his one chord style, which was emblematic of the boogie woogie rhythm, as well as in later funk music"
+                }
+            }
+        };
+
+        const regionLabels = {
+            texas: "Texas",
+            tennessee: "Tennessee",
+            delta: "Mississippi Delta",
+            chicago: "Chicago"
+        };
+
+        const timelineData = {
+            jimi: { audio: "The Map/Future!/Red House - Jimi.mp3", image: "The Map/Future!/Jimi Guitar.png", label: "Red House - Jimi Hendrix" },
+            nile: { audio: "The Map/Future!/Le Freak - nile.mp3", image: "The Map/Future!/nile .png", label: "Le Freak - Chic" },
+            diana: { audio: "The Map/Future!/Upside Down - Diana.mp3", image: "The Map/Future!/diana.png", label: "Upside Down - Diana Ross" },
+            tlc: { audio: "The Map/Future!/Waterfalls - TLC.mp3", image: "The Map/Future!/TLC.png", label: "Waterfalls - TLC" },
+            beyonce: { audio: "The Map/Future!/All Night - Beyonce.mp3", image: "The Map/Future!/Beyonce.png", label: "All Night - Beyoncé" }
+        };
+
+        // ── State Variables ──────────────────────────────────────────────────
+        let currentDecade = '1930s';
+        let currentRegion = null;
+
+        const mapSvg = document.getElementById('map-svg');
+        const mapPlayer = document.getElementById('map-player');
+        const futurePlayer = document.getElementById('future-player');
+        const nowPlaying = document.getElementById('now-playing');
+
+        // ── Map Zooming & Interaction ─────────────────────────────────────────
+        function clickRegion(regionId) {
+            currentRegion = regionId;
+
+            // Highlight active region
+            document.querySelectorAll('.map-region').forEach(el => el.classList.remove('active'));
+            const clickedPath = document.getElementById('region-' + regionId);
+            if (clickedPath) clickedPath.classList.add('active');
+
+            // Zoom map to bounding box
+            if (clickedPath) {
+                const bbox = clickedPath.getBBox();
+                const mapWidth = 1000;
+                const mapHeight = 600;
+
+                // Calculate center of the clicked region
+                const cx = bbox.x + bbox.width / 2;
+                const cy = bbox.y + bbox.height / 2;
+
+                // Zoom just a little, centered on the shape/text
+                const scale = 1.3;
+
+                // Calculate translation to center the region
+                const tx = (mapWidth / 2) - cx * scale;
+                const ty = (mapHeight / 2) - cy * scale;
+
+                mapSvg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+            }
+
+            renderSidebar();
+        }
+
+        function zoomOut() {
+            currentRegion = null;
+            document.querySelectorAll('.map-region').forEach(el => el.classList.remove('active'));
+            mapSvg.style.transform = 'translate(0px, 0px) scale(1)';
+            document.getElementById('sidebar-content').style.display = 'none';
+            document.getElementById('sidebar-empty-state').style.display = 'block';
+            stopMapAudio();
+        }
+
+        // ── Timeline Control ──────────────────────────────────────────────────
+        function setDecade(decade) {
+            // Stop any currently playing audio
+            stopAllAudio();
+
+            document.querySelectorAll('.timeline-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + decade).classList.add('active');
+
+            if (decade === 'future') {
+                showFuture();
+                return;
+            }
+
+            currentDecade = decade;
+
+            // If we are currently zoomed into a region, re-render the sidebar for the new decade
+            if (currentRegion) {
+                renderSidebar();
+            }
+        }
+
+        function renderSidebar() {
+            if (!currentRegion || !currentDecade) return;
+
+            const data = mapData[currentDecade][currentRegion];
+
+            if (!data) {
+                document.getElementById('sidebar-empty-state').style.display = 'block';
+                document.getElementById('sidebar-empty-state').textContent = 'No data available for this region in this era.';
+                document.getElementById('sidebar-content').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('sidebar-empty-state').style.display = 'none';
+            document.getElementById('sidebar-content').style.display = 'block';
+
+            document.getElementById('panel-location-title').textContent = `${regionLabels[currentRegion]} — ${currentDecade}`;
+            document.getElementById('panel-musician-name').textContent = data.artist;
+            document.getElementById('panel-synopsis').textContent = data.synopsis;
+
+            document.getElementById('panel-photo').src = data.image;
+
+            // Prepare audio but don't play yet
+            mapPlayer.src = data.audio;
+
+            // Stop current playback to avoid overlap
+            mapPlayer.pause();
+            nowPlaying.style.display = 'none';
+        }
+
+        // ── Audio Controls ────────────────────────────────────────────────────
+        function playMapAudio() {
+            if (!currentRegion || !currentDecade) return;
+            const data = mapData[currentDecade][currentRegion];
+
+            futurePlayer.pause();
+
+            mapPlayer.play();
+
+            // Show toast
+            const toast = document.getElementById('np-toast');
+            document.getElementById('np-title').textContent = data.title;
+            document.getElementById('np-meta').textContent = data.artist;
+            toast.style.display = 'flex';
+            toast.classList.remove('np-toast--in');
+            void toast.offsetWidth;
+            toast.classList.add('np-toast--in');
+        }
+
+        function playFutureAudio() {
+            stopAllAudio();
+            futurePlayer.play();
+        }
+
+        function stopMapAudio() {
+            mapPlayer.pause();
+            document.getElementById('np-toast').classList.remove('np-toast--in');
+            setTimeout(() => { document.getElementById('np-toast').style.display = 'none'; }, 350);
+        }
+
+        function stopAllAudio() {
+            stopMapAudio();
+            futurePlayer.pause();
+            futurePlayer.currentTime = 0;
+            const timelinePlayer = document.getElementById('timeline-player');
+            timelinePlayer.pause();
+            timelinePlayer.currentTime = 0;
+        }
+
+        function playTimeline(artistId) {
+            const data = timelineData[artistId];
+            if (!data) return;
+
+            stopAllAudio();
+
+            document.getElementById('timeline-display').style.display = 'block';
+            document.getElementById('timeline-image').src = data.image;
+            document.getElementById('timeline-now-playing').innerHTML = '&#9835; Now Playing: ' + data.label;
+
+            const timelinePlayer = document.getElementById('timeline-player');
+            timelinePlayer.src = data.audio;
+            timelinePlayer.play();
+        }
+
+        // ── Future Easter Egg ─────────────────────────────────────────────────
+        function showFuture() {
+            document.getElementById('future-overlay').classList.add('active');
+        }
+
+        function leaveFuture() {
+            document.getElementById('future-overlay').classList.remove('active');
+            stopAllAudio();
+            // Default back to 1960s
+            setDecade('1960s');
+        }
+    </script>
+</body>
+
+</html>
